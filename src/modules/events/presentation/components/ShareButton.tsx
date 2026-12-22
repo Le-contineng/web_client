@@ -2,6 +2,7 @@
 
 import { ShareFatIcon } from "@/shared/components/icons";
 import { useTranslations } from "next-intl";
+import type { ComponentProps } from "react";
 import { toast } from "sonner";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -40,12 +41,22 @@ function useShare({ url, path, title, text, onShare }: Share) {
 
 export function ShareButton({
   className,
+  variant = "default",
+  size = "default",
   ...share
-}: Share & { className?: string }) {
+}: Share &
+  Pick<ComponentProps<typeof Button>, "variant" | "size"> & {
+    className?: string;
+  }) {
   const t = useTranslations("share");
   const shareEvent = useShare(share);
   return (
-    <Button onClick={shareEvent} className={className}>
+    <Button
+      onClick={shareEvent}
+      variant={variant}
+      size={size}
+      className={className}
+    >
       <ShareFatIcon /> {t("share")}
     </Button>
   );

@@ -2,7 +2,7 @@ import { CalendarDaysIcon, FlagBannerIcon } from "@/shared/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { EventGrid } from "@/modules/events";
+import { EventGrid, ShareButton } from "@/modules/events";
 import { getPageEvents } from "@/modules/events/server";
 import { FollowButton, PageProfileHeader } from "@/modules/pages";
 import {
@@ -13,6 +13,7 @@ import {
 import { SuggestionBadge } from "@/modules/suggestions";
 import { isSuggestionBoxOpen } from "@/modules/suggestions/server";
 import { buttonVariants } from "@/shared/ui/button";
+import { clientEnv } from "@/shared/config/env.client";
 import { BackBar } from "@/shared/components/layout/BackBar";
 import { Suspense } from "react";
 import { ContentSkeleton } from "@/shared/components/layout/ContentSkeleton";
@@ -90,6 +91,13 @@ async function PublicPage({ params, searchParams }: PageProps<"/p/[slug]">) {
                 </Link>
               </>
             )}
+            <ShareButton
+              variant="secondary"
+              size="sm"
+              url={`${clientEnv.NEXT_PUBLIC_SITE_URL}/p/${page.slug}`}
+              title={page.name}
+              text={page.description || page.name}
+            />
           </>
         }
       />

@@ -77,8 +77,8 @@ export function PageProfileHeader({
         <p className="text-muted-foreground">@{page.slug}</p>
       </div>
       {actions && (
-        // Boutons de largeur égale, côte à côte
-        <div className="grid auto-cols-fr grid-flow-col gap-2 [&>*]:h-9 [&>*]:w-full">
+        // Boutons de largeur égale, côte à côte ; en grille 2×2 sur téléphone à partir de 4
+        <div className="grid auto-cols-fr grid-flow-col gap-2 has-[>:nth-child(4)]:grid-flow-row has-[>:nth-child(4)]:grid-cols-2 sm:has-[>:nth-child(4)]:auto-cols-fr sm:has-[>:nth-child(4)]:grid-flow-col sm:has-[>:nth-child(4)]:grid-cols-none [&>*]:h-9 [&>*]:w-full">
           {actions}
         </div>
       )}
